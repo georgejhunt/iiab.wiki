@@ -17,7 +17,7 @@ ping pi.local
 This uses the avahi server which is part of the initial downloaded image.
 *  Once ssh access is achieved, follow the one line [installer instructions](https://github.com/iiab/iiab/wiki/IIAB-Installation#do-everything-from-scratch) described in item #6.
 ## Converting IIAB to a HOTSPOT
-* Successful completion of the 9+ IIAB installation steps will show on your screen:
+* Successful completion of the 9+ IIAB installation steps will be indicated by the following on your screen:
 ```
 PLAY RECAP ******************************************************************
   127.0.0.1                  : ok=331  changed=218  unreachable=0    failed=0   
@@ -36,3 +36,11 @@ root@box~#ssh pi@box.lan
 ```
 root@~#iiab-internet-on
 ``` 
+This internet connection will last until the next reboot. The default is off. There is a variable in vars/local_vars.yml named iiab_gateway_enabled. This flag can temporarily be overwritten via the command:
+```
+root@~#iiab-internet-on toall
+```
+* Plugging a ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
+* The "iiab-hotspot-off" command disables the wifi, and makes all the IIAB services available to the ethernet wire.
+
+
