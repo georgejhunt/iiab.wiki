@@ -1,0 +1,8 @@
+## Overview
+* On the Raspberry PI, installation of IIAB usually starts by downloading an image from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) -- either the Graphical or Lite version. (The lite version is most useful for installing without keyboard and monitor, or working on the Pi-W without the special small cable adapters).
+* Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded image to an SD card. (links at bottom for different Operating Systems)
+* Once the image is written, reinsert the SD card into your computer, and the first of the two partitions should be available on all platforms (it is in the FAT format and pretty universally supported).
+* The Graphical version provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the PI menu top left. This is all that is needed to get started with the graphical image.
+* The LITE image requires that you make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
+* [Create the wpa_supplicant.conf file]( https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) which tells the wifi hardware how to connect to the Access Point which will provide your internet connectivity.
+* The rpi images do not have a ssh server enabled by default. But you can create an empty file names "ssh" on the first partition, and ssh will be enabled on first boot. 
