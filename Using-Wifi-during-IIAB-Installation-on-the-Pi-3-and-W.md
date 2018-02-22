@@ -42,5 +42,17 @@ root@~#iiab-internet-on toall
 ```
 * Plugging a ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
 * The "iiab-hotspot-off" command disables the wifi, and makes all the IIAB services available to the ethernet wire.
+* Permanent upstream internet connection is possible by adding a 20 second delay, and ****the "iiab-internet-on" command to /etc/rc.local:
+```
+# Print the IP address
+_IP=$(hostname -I) || true
+if [ "$_IP" ]; then
+  printf "My IP address is %s\n" "$_IP"
+fi
+# throw away test
+sleep 20
+iiab-internet-on
 
+exit 0
+```
 
