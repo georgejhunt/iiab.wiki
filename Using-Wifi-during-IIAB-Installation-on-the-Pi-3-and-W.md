@@ -1,8 +1,38 @@
 ## Overview
-* On the Raspberry PI, installation of IIAB usually starts by downloading an image from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) -- either the Graphical or Lite version. (The lite version is most useful for installing without keyboard and monitor, or working on the Pi-W without the special small cable adapters).
+* On the Raspberry PI, installation of IIAB usually starts by downloading an image from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) -- either the Graphical or Lite version. (The lite version is most useful for installing without keyboard and monitor (headless), or working on the Pi-W without the special small cable adapters).
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded image to an SD card. (links at bottom for different Operating Systems)
 * Once the image is written, reinsert the SD card into your computer, and the first of the two partitions should be available on all platforms (it is in the FAT format and pretty universally supported).
 * The Graphical version provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the PI menu top left. This is all that is needed to get started with the graphical image.
 * The LITE image requires that you make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
 * [Create the wpa_supplicant.conf file]( https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) which tells the wifi hardware how to connect to the Access Point which will provide your internet connectivity.
-* The rpi images do not have a ssh server enabled by default. But you can create an empty file names "ssh" on the first partition, and ssh will be enabled on first boot. 
+* The ssh server in the image is disabled by defeault. But you can create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on first boot. 
+* Put the SD card into the Pi, wait for up to 4 minutes (the pi W is slower). Ssh into the Pi with
+```
+ssh pi@<ip address> (password is raspberry)
+```
+* Discovering your ip address can be easy or difficult depending on your situation. But there are a [number of approaches](https://www.raspberrypi.org/documentation/remote-access/ip-address.md). Often just typing the following into the terminal of a computer connected to the same network, will be sufficient.  (Macs have a bonjour client you can run).
+```
+ping pi.local
+```
+This uses the avahi server which is part of the initial downloaded image.
+*  Once ssh access is achieved, follow the one line [installer instructions](https://github.com/iiab/iiab/wiki/IIAB-Installation#do-everything-from-scratch) described in item #6.
+## Converting IIAB to a HOTSPOT
+* Successful completion of the 9+ IIAB installation steps will show on your screen:
+```
+PLAY RECAP ******************************************************************
+  127.0.0.1                  : ok=331  changed=218  unreachable=0    failed=0   
+```
+The "failed=0" is the only number that really matters.
+* After successful completion, you can type 
+```
+root@box~#iiab-hotspot-on
+```
+which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet facing wifi client.
+* Normally you can now associate to the "Internet in a Box" SSID from your computer via
+```
+root@box~#ssh pi@box.lan
+```
+* In general, an internet connection is not available, or even wanted. If there is a wifi upstream internet connection available (assuming that the /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following command will open a second internet connection:
+```
+root@~#iiab-internet-on
+``` 
