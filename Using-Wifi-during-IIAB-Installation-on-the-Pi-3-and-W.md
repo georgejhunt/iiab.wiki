@@ -4,7 +4,9 @@
 * Once the image is written, reinsert the SD card into your computer, and the first of the two partitions should be available on all platforms (it is in the FAT format and pretty universally supported).
 * The Graphical version provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the PI menu top left. This is all that is needed to get started with the graphical image.
 * The LITE image requires that you make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
-* [Create the wpa_supplicant.conf file](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) (e.g. using command `raspi_config` -> 2 Network Options -> N2 Wi-fi) to provide SSID and password.  This tells the wifi hardware how to connect to the Access Point which will provide your internet connectivity.
+* Create the /etc/wpa_supplicant/wpa_supplicant.conf containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity.  Use either of the 2 methods:
+  * Enter command `raspi_config` -> 2 Network Options -> N2 Wi-fi.
+  * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
 * The ssh server in the image is disabled by defeault. But you can create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on first boot. 
 * Put the SD card into the Pi, wait for up to 4 minutes (the pi W is slower). Ssh into the Pi with
 ```
