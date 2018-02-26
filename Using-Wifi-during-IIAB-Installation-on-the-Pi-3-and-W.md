@@ -25,20 +25,20 @@ PLAY RECAP ******************************************************************
 The "failed=0" is the only number that really matters.
 * After successful completion, you can type 
 ```
-root@box~#iiab-hotspot-on
+root@box~# iiab-hotspot-on
 ```
 which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet facing wifi client.
 * Normally you can now associate to the "Internet in a Box" SSID from your computer via
 ```
-root@box~#ssh pi@box.lan
+root@box~# ssh pi@box.lan
 ```
 * In general, an internet connection is not available, or even wanted. If there is a wifi upstream internet connection available (assuming that the /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following command will open a second internet connection:
 ```
-root@~#iiab-internet-on
+root@~# iiab-internet-on
 ``` 
 This internet connection will last until the next reboot. The default is off. There is a variable in vars/local_vars.yml named iiab_gateway_enabled. This flag can temporarily be overwritten via the command:
 ```
-root@~#iiab-internet-on toall
+root@~# iiab-internet-on --force    (or -f)
 ```
 * Plugging a ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
 * The "iiab-hotspot-off" command disables the wifi, and makes all the IIAB services available to the ethernet wire.
@@ -56,4 +56,3 @@ iiab-internet-on
 
 exit 0
 ```
-
