@@ -4,11 +4,11 @@
 * Once the image is written, reinsert the SD card into your computer, and the first of the two partitions should be available on all platforms (it is in the FAT format and pretty universally supported).
 * The Graphical version provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the PI menu top left. This is all that is needed to get started with the graphical image.
 * The LITE image requires that you make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
-* Create the /etc/wpa_supplicant/wpa_supplicant.conf containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity.  Use either of the 2 methods:
+* Create /etc/wpa_supplicant/wpa_supplicant.conf containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
   * Enter command `raspi_config` -> 2 Network Options -> N2 Wi-fi.
   * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
 * The ssh server in the image is disabled by defeault. But you can create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on first boot. 
-* Put the SD card into the Pi, wait for up to 4 minutes (the pi W is slower). Ssh into the Pi with
+* Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
 ssh pi@<ip address> (password is raspberry)
 ```
@@ -29,7 +29,7 @@ The "failed=0" is the only number that really matters.
 ```
 root@box~# iiab-hotspot-on
 ```
-which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet facing wifi client.
+which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet-facing wifi client.
 * Normally you can now associate to the "Internet in a Box" SSID from your computer via
 ```
 root@box~# ssh pi@box.lan
@@ -38,11 +38,11 @@ root@box~# ssh pi@box.lan
 ```
 root@~# iiab-internet-on
 ``` 
-This internet connection will last until the next reboot. The default is off. There is a variable in vars/local_vars.yml named iiab_gateway_enabled. This flag can temporarily be overwritten via the command:
+This internet connection will last until the next reboot. The default is off. There is a variable in vars/local_vars.yml named iiab_gateway_enabled. This flag can temporarily be overridden via the command:
 ```
-root@~# iiab-internet-on --force    (or -f)
+root@~# iiab-internet-on --force       (or -f)
 ```
-* Plugging a ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
+* Plugging an ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
 * The "iiab-hotspot-off" command disables the wifi, and makes all the IIAB services available to the ethernet wire.
 * Permanent upstream internet connection is possible by adding a 20 second delay, and ****the "iiab-internet-on" command to /etc/rc.local:
 ```
