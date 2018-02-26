@@ -49,7 +49,8 @@ _IP=$(hostname -I) || true
 if [ "$_IP" ]; then
   printf "My IP address is %s\n" "$_IP"
 fi
-# throw away test
+
+#added to enable upstream internet connectivity on every reboot
 sleep 20
 iiab-internet-on
 
