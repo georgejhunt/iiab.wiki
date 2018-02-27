@@ -40,7 +40,7 @@ root@box~# ssh pi@box.lan
 ```
 root@~# iiab-internet-on
 ``` 
-This internet connection will last until the next reboot. There is a variable in vars/local_vars.yml named iiab_gateway_enabled. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden (until next boot) via the command:
+This internet connection will last until the next reboot. There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_vars.yml) named iiab_gateway_enabled. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden (until next boot) via the command:
 ```
 root@~# iiab-internet-on --force       (or -f)
 ```
