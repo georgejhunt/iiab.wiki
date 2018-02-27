@@ -36,7 +36,7 @@ which will convert the wifi on your Pi to two separate parts; a hotspot Access P
 ```
 ssh pi@box.lan      (password is raspberry, change it!)
 ```
-* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there is a wifi upstream internet connection available (assuming that the /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following will _connect your Pi to the Internet until next boot:_
+* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there is a wifi upstream internet connection available (assuming /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following will _connect your Pi to the Internet until next boot:_
 ```
 root@box:~# iiab-internet-on
 ```
