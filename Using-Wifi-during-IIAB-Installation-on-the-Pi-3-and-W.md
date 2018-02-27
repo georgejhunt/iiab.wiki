@@ -2,14 +2,14 @@
 * On the Raspberry PI, installation of IIAB usually starts by downloading an image from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) -- either the Graphical or Lite version. (The lite version is most useful for installing without keyboard and monitor (headless), or working on the Pi Zero W without the special small cable adapters).
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded image to an SD card. (links at bottom for different Operating Systems)
 * Once the image is written, reinsert the SD card into your computer, and the first of the two partitions should be available on all platforms (it is in the FAT format and pretty universally supported).
-* The Graphical version provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the PI menu top left. This is all that is needed to get started with the graphical image.
-* The LITE image requires that you make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
+* The Graphical version of Raspbian provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the Raspberry menu top left. This is all that is needed to get started with the graphical image.
+* If your Raspberry Pi does not have an attached keyboard and screen, make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
 * Create /etc/wpa_supplicant/wpa_supplicant.conf containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
-  * Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
   * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
+  * RPi has keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
 * The ssh server in the image is disabled by default. Enable it using either of these 2 methods:
-  * Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes.
-  * Create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on next boot ("touch /boot/ssh" and then rebooting accomplishes the same).
+  * Create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on next boot.
+  * RPi has keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes ("touch /boot/ssh" and then rebooting accomplishes the same).
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
 ssh pi@<ip address> (password is raspberry)
