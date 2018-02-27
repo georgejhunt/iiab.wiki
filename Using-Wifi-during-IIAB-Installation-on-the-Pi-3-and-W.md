@@ -7,7 +7,7 @@
 * Create /etc/wpa_supplicant/wpa_supplicant.conf containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
   * Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
   * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
-* The ssh server in the image is disabled by defeault. Enable it using either of these 2 methods:
+* The ssh server in the image is disabled by default. Enable it using either of these 2 methods:
   * Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes.
   * Create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on next boot ("touch /boot/ssh" and then rebooting accomplishes the same).
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
