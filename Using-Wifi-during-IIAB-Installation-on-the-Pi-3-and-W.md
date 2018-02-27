@@ -12,41 +12,41 @@
   * Is your RPi already live with a keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes. ("touch /boot/ssh" and then rebooting accomplishes the same.)
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Log into the Pi using ssh:
 ```
-ssh pi@<ip address>      (password is raspberry, change it!)
+ssh pi@<Pi's IP address>      (password is raspberry, change it!)
 ```
-* Discovering your ip address can be easy or difficult depending on your situation. But there are a [number of approaches](https://www.raspberrypi.org/documentation/remote-access/ip-address.md). Often just typing the following into the terminal of a computer connected to the same network, will be sufficient: (Macs have a bonjour client you can run)
+* Discovering your Pi's IP address can be easy or difficult depending on your situation. But there are a [number of approaches](https://www.raspberrypi.org/documentation/remote-access/ip-address.md). Often just typing the following into the terminal of a computer connected to the same network, will be sufficient: (Macs have a bonjour client you can run)
 ```
 ping pi.local
 ```
-This uses the avahi server which is part of the initial downloaded image.
-*  Once ssh access is achieved, follow IIAB's one-line [installer instructions](https://github.com/iiab/iiab/wiki/IIAB-Installation#do-everything-from-scratch) described in item #6.
+This uses the avahi server (mDNS/DNS-SD) running on your Pi (part of Raspbian).
+* Once you have ssh access to your Pi, follow IIAB's [one-line installer instructions](https://github.com/iiab/iiab/wiki/IIAB-Installation#do-everything-from-scratch) described in item #6.
 ## Converting IIAB to a HOTSPOT
-* Successful completion of the 9+ IIAB installation steps will be indicated by the following on your screen:
+* Successful completion of the 9+ IIAB installation steps (after ./iiab-install completes) will be indicated by the following on your screen:
 ```
 PLAY RECAP ******************************************************************
   127.0.0.1                  : ok=331  changed=218  unreachable=0    failed=0   
 ```
-The "failed=0" is the only number that really matters.
-* After successful completion, you can type 
+The "failed=0" is the only number that really matters.  _But don't worry if you the above went by in a hurry, as IIAB's one-line installer proceeds to the end, rebooting when done._
+* After successful completion, you can type: 
 ```
 root@box:~# iiab-hotspot-on
 ```
-which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet-facing wifi client.
+which will convert the wifi in your Pi to two separate parts: a hotspot Access Point, and an internet-facing wifi client.
 * Nearby wifi-enabled computers can associate to the Pi's WiFi SSID "Internet in a Box", and then login to the Pi using:
 ```
 ssh pi@box.lan      (password is raspberry, change it!)
 ```
-* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there is a wifi upstream internet connection available (assuming /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following will _connect your Pi to the Internet until next boot:_
+* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there's a wifi upstream internet connection available (assuming /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following will _connect your Pi to the Internet until next boot:_
 ```
 root@box:~# iiab-internet-on
 ```
-WARNING: There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_vars.yml) named iiab_gateway_enabled. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden (providing internet to all student devices, until next boot) with command:
+WARNING: There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_vars.yml) named `iiab_gateway_enabled`. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden _(providing internet to student devices, until next boot)_ with command:
 ```
 root@box:~# iiab-internet-on --force       (or -f)
 ```
-* Plugging an ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
-* The "iiab-hotspot-off" command disables the wifi, and makes all the IIAB services available to the ethernet wire.
-* Permanent upstream internet connection is possible by adding a 20 second delay, and ****the "iiab-internet-on" command to /etc/rc.local:
+* Plugging an ethernet wire into the BOX accomplishes much the same as the "iiab-internet-on" command.
+* The "iiab-hotspot-off" command disables the Pi's wifi AP, and makes all the IIAB services available to the ethernet wire.
+* Permanent upstream internet connection is possible by adding a 20 second delay, and the "iiab-internet-on" command to /etc/rc.local:
 ```
 # Print the IP address
 _IP=$(hostname -I) || true
