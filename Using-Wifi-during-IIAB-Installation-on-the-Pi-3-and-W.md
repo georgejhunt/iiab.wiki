@@ -36,7 +36,7 @@ which will convert the wifi on your Pi to two separate parts; a hotspot Access P
 ```
 ssh pi@box.lan      (password is raspberry, change it!)
 ```
-* In general, an internet connection is not available, or even wanted. If there is a wifi upstream internet connection available (assuming that the /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following command will open a second internet connection:
+* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there is a wifi upstream internet connection available (assuming that the /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following command will open a second internet connection:
 ```
 root@box:~# iiab-internet-on
 ``` 
@@ -44,7 +44,7 @@ _This internet connection will last until the next boot._
 
 There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_vars.yml) named iiab_gateway_enabled. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden (until next boot) via the command:
 ```
-root@~# iiab-internet-on --force       (or -f)
+root@box:~# iiab-internet-on --force       (or -f)
 ```
 * Plugging an ethernet wire into the BOX accomplishes the same as the "iiab-internet-on" command.
 * The "iiab-hotspot-off" command disables the wifi, and makes all the IIAB services available to the ethernet wire.
