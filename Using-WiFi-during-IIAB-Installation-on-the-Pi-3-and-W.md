@@ -1,6 +1,6 @@
 ## Overview
 
-* On the Raspberry PI, installation of Internet-in-a-Box (IIAB) usually starts with downloading the Raspbian OS from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) &mdash; either the Graphical/Desktop or Lite version. The Lite version is most useful for installing without keyboard and monitor (headless), e.g. when working on the Pi Zero W to avoid special small cable adapters.
+* On the Raspberry Pi, installation of Internet-in-a-Box (IIAB) usually starts with downloading the Raspbian OS from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) &mdash; either the Graphical/Desktop or Lite version. The Lite version is most useful for installing without keyboard and monitor (headless), e.g. when working on the Pi Zero W to avoid special small cable adapters.
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded Raspbian image to an SD card. (links at bottom for different Operating Systems)
 * If you've installed the Graphical/Desktop version of Raspbian on an SD card, insert this directly into your Raspberry Pi. After booting, it provides a Wi-Fi configuration icon on the upper-right menu line. And a terminal screen is equally handy under the Raspberry menu top-left. This is all that's needed to get started with the Graphical/Desktop image: proceed to "IIAB's one-line installer instructions", about halfway down this page.
 * If your Raspberry Pi does not have an attached keyboard and screen, make changes to the SD card's FAT partition before you insert the SD card into the Raspberry Pi. (The first of the two partitions should be available on all platforms, as it's in the FAT format and pretty universally supported on Linux, Windows and Mac.)
@@ -33,7 +33,7 @@ The "failed=0" is the only number that really matters.  _But don't worry if you 
 root@box:~# iiab-hotspot-on
 ```
 This prepares the Wi-Fi in your Pi for both behaviors: (1) a hotspot (Wi-Fi Access Point, will be turned on), and (2) an internet-facing Wi-Fi client (can be turned on simultaneously with the above, see below).
-* Nearby Wi-Fi enabled computers can associate to the Pi's Wi-Fi SSID "Internet in a Box", and then login to the Pi using:
+* Nearby Wi-Fi enabled computers can associate to the Pi's Wi-Fi SSID "Internet in a Box", and then login to the Pi over the air using:
 ```
 ssh pi@box.lan      (password is raspberry, change it!)
 ```
