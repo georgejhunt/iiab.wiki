@@ -3,7 +3,7 @@
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded image to an SD card. (links at bottom for different Operating Systems)
 * If you put the Graphical/Desktop version of Raspbian on an SD card, insert this directly into your Raspberry Pi. After booting, it provides a wifi configuration icon in the upper-right menu line. And a terminal screen is equally handy under the Raspberry menu top-left. This is all that's needed to get started with the Graphical/Desktop image: proceed to "IIAB's one-line installer instructions" below.
 * If your Raspberry Pi does not have an attached keyboard and screen, make changes to the SD card's FAT partition before you insert the SD card into the Raspberry Pi. (The first of the two partitions should be available on all platforms, as it's in the FAT format and pretty universally supported on Linux, Windows and Mac.)
-* Reinsert the SD card into your computer you used to write the image. The two steps below will permit you to connect to your Raspberry Pi via a ssh terminal session. 
+* Reinsert the SD card into your computer you used to write the image. The two steps below should permit you to connect to your Raspberry Pi via a ssh terminal session. 
 * Create /etc/wpa_supplicant/wpa_supplicant.conf on the SD card containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
   * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
   * RPi already live with keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
