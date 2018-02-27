@@ -1,7 +1,7 @@
 ## Overview
 * On the Raspberry PI, installation of IIAB usually starts by downloading the Raspbian OS from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) -- either the Graphical (Desktop) or Lite version. (The lite version is most useful for installing without keyboard and monitor (headless), or working on the Pi Zero W without the special small cable adapters).
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded image to an SD card. (links at bottom for different Operating Systems)
-* The Graphical/Desktop version of Raspbian can be inserted into your Raspberry Pi directly. After booting, it provides a wifi configuration icon in the upper right menu line. And a terminal screen is equally handy under the Raspberry menu top left. This is all that is needed to get started with the Graphical/Desktop image.
+* The Graphical/Desktop version of Raspbian can be inserted into your Raspberry Pi directly. After booting, it provides a wifi configuration icon in the upper right menu line. And a terminal screen is equally handy under the Raspberry menu top left. This is all that is needed to get started with the Graphical/Desktop image: proceed to "IIAB's one-line installer instructions" below.
 * If your Raspberry Pi does not have an attached keyboard and screen, make changes to the SD card's FAT partition before you insert the SD card into the Raspberry Pi. (The first of the two partitions should be available on all platforms, as it's in the FAT format and pretty universally supported on Linux, Windows and Mac.)
 * Reinsert the SD card into your computer you used to write the image. Two steps will permit you to connect to your Raspberry Pi via a ssh terminal session. 
 * Create /etc/wpa_supplicant/wpa_supplicant.conf on the SD card containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
@@ -19,7 +19,7 @@ ssh pi@<ip address> (password is raspberry)
 ping pi.local
 ```
 This uses the avahi server which is part of the initial downloaded image.
-*  Once ssh access is achieved, follow the one line [installer instructions](https://github.com/iiab/iiab/wiki/IIAB-Installation#do-everything-from-scratch) described in item #6.
+*  Once ssh access is achieved, follow IIAB's one-line [installer instructions](https://github.com/iiab/iiab/wiki/IIAB-Installation#do-everything-from-scratch) described in item #6.
 ## Converting IIAB to a HOTSPOT
 * Successful completion of the 9+ IIAB installation steps will be indicated by the following on your screen:
 ```
