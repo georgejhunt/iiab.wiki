@@ -1,15 +1,15 @@
 ## Overview
 * On the Raspberry PI, installation of IIAB usually starts by downloading the Raspbian OS from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) -- either the Graphical (Desktop) or Lite version. (The lite version is most useful for installing without keyboard and monitor (headless), or working on the Pi Zero W without the special small cable adapters).
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded image to an SD card. (links at bottom for different Operating Systems)
-* Once the image is written, reinsert the SD card into your computer, and the first of the two partitions should be available on all platforms (it is in the FAT format and pretty universally supported).
-* The Graphical version of Raspbian provides wifi configuration icons in the upper right menu line. And a terminal screen is equally handy under the Raspberry menu top left. This is all that is needed to get started with the graphical image.
-* If your Raspberry Pi does not have an attached keyboard and screen, make changes to the FAT partition before you remove the SD card from the machine you used to write the image. Two steps will permit you to connect to the LITE version via a ssh terminal session. 
-* Create /etc/wpa_supplicant/wpa_supplicant.conf containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
+* The Graphical/Desktop version of Raspbian can be inserted into your Raspberry Pi directly. After booting, it provides a wifi configuration icon in the upper right menu line. And a terminal screen is equally handy under the Raspberry menu top left. This is all that is needed to get started with the Graphical/Desktop image.
+* If your Raspberry Pi does not have an attached keyboard and screen, make changes to the SD card's FAT partition before you insert the SD card into the Raspberry Pi. The first of the two SD partitions should be available on all platforms (it is in the FAT format and pretty universally supported on Linux, Windows and Mac).
+* Reinsert the SD card into your computer you used to write the image. Two steps will permit you to connect to your Raspberry Pi via a ssh terminal session. 
+* Create /etc/wpa_supplicant/wpa_supplicant.conf on the SD card containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
   * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
-  * RPi has keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
+  * RPi live with keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
 * The ssh server in the image is disabled by default. Enable it using either of these 2 methods:
-  * Create an empty file named "ssh" in the root of the first partition, and ssh will be enabled on next boot.
-  * RPi has keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes ("touch /boot/ssh" and then rebooting accomplishes the same).
+  * Create an empty file named "ssh" in the root of the first partition on the SD card, and ssh will be enabled on its next boot.
+  * RPi live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes ("touch /boot/ssh" and then rebooting accomplishes the same).
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
 ssh pi@<ip address> (password is raspberry)
