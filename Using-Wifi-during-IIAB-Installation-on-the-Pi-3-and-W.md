@@ -6,13 +6,13 @@
 * Reinsert the SD card into your computer you used to write the image. The two steps below will permit you to connect to your Raspberry Pi via a ssh terminal session. 
 * Create /etc/wpa_supplicant/wpa_supplicant.conf on the SD card containing the correct SSID and password, for the wifi Access Point which will provide your internet connectivity. Use either of these 2 methods:
   * Use the [command line approach](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md).
-  * RPi live with keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
+  * RPi already live with keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
 * The ssh server in the image is disabled by default. Enable it using either of these 2 methods:
   * Create an empty file named "ssh" in the root of the first partition on the SD card, and ssh will be enabled on its next boot.
-  * RPi live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes ("touch /boot/ssh" and then rebooting accomplishes the same).
+  * RPi already live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes ("touch /boot/ssh" and then rebooting accomplishes the same).
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
-ssh pi@<ip address> (password is raspberry)
+ssh pi@<ip address>.      (password is raspberry)
 ```
 * Discovering your ip address can be easy or difficult depending on your situation. But there are a [number of approaches](https://www.raspberrypi.org/documentation/remote-access/ip-address.md). Often just typing the following into the terminal of a computer connected to the same network, will be sufficient.  (Macs have a bonjour client you can run).
 ```
