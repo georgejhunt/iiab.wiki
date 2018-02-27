@@ -1,7 +1,8 @@
 ## Overview
+
 * On the Raspberry PI, installation of Internet-in-a-Box (IIAB) usually starts with downloading the Raspbian OS from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/) &mdash; either the Graphical/Desktop or Lite version. The Lite version is most useful for installing without keyboard and monitor (headless), e.g. when working on the Pi Zero W to avoid special small cable adapters.
 * Use [Linux, Windows, or a Mac](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write this downloaded Raspbian image to an SD card. (links at bottom for different Operating Systems)
-* If you've installed the Graphical/Desktop version of Raspbian on an SD card, insert this directly into your Raspberry Pi. After booting, it provides a wifi configuration icon on the upper-right menu line. And a terminal screen is equally handy under the Raspberry menu top-left. This is all that's needed to get started with the Graphical/Desktop image: proceed to "IIAB's one-line installer instructions", about halfway down this page.
+* If you've installed the Graphical/Desktop version of Raspbian on an SD card, insert this directly into your Raspberry Pi. After booting, it provides a Wi-Fi configuration icon on the upper-right menu line. And a terminal screen is equally handy under the Raspberry menu top-left. This is all that's needed to get started with the Graphical/Desktop image: proceed to "IIAB's one-line installer instructions", about halfway down this page.
 * If your Raspberry Pi does not have an attached keyboard and screen, make changes to the SD card's FAT partition before you insert the SD card into the Raspberry Pi. (The first of the two partitions should be available on all platforms, as it's in the FAT format and pretty universally supported on Linux, Windows and Mac.)
 * Reinsert the SD card into your computer you used to write the image. The two steps below should permit you to connect to your Raspberry Pi using any ssh (Secure Shell) terminal session. 
 * Create /etc/wpa_supplicant/wpa_supplicant.conf on the SD card, so that it contains the correct SSID and password, for the wifi Access Point that will provide your internet connectivity. Use either of these 2 methods:
@@ -31,12 +32,12 @@ The "failed=0" is the only number that really matters.  _But don't worry if you 
 ```
 root@box:~# iiab-hotspot-on
 ```
-which will prepare the wifi in your Pi to two separate parts: a hotspot Access Point, and an internet-facing wifi client.
-* Nearby wifi-enabled computers can associate to the Pi's WiFi SSID "Internet in a Box", and then login to the Pi using:
+This prepares the Wi-Fi in your Pi for both behaviors: (1) a hotspot (Wi-Fi Access Point, will be turned on), and (2) an internet-facing Wi-Fi client (can be turned on simultaneously with the above, see below).
+* Nearby Wi-Fi enabled computers can associate to the Pi's Wi-Fi SSID "Internet in a Box", and then login to the Pi using:
 ```
 ssh pi@box.lan      (password is raspberry, change it!)
 ```
-* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there's a wifi upstream internet connection available (assuming /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following will _connect your Pi to the Internet until next boot:_
+* In general, an internet connection is not available, or even wanted, in many educational and medical environments. If however there's a Wi-Fi upstream internet connection available (assuming /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following will _connect your Pi to the Internet until next boot:_
 ```
 root@box:~# iiab-internet-on
 ```
@@ -44,8 +45,8 @@ WARNING: There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_
 ```
 root@box:~# iiab-internet-on --force       (or -f)
 ```
-* Plugging an ethernet wire into the BOX accomplishes much the same as the "iiab-internet-on" command.
-* The "iiab-hotspot-off" command disables the Pi's wifi AP, and makes all the IIAB services available to the ethernet wire.
+* Plugging an Ethernet wire into the BOX accomplishes much the same as the "iiab-internet-on" command.
+* The "iiab-hotspot-off" command disables the Pi's Wi-Fi AP, and makes all the IIAB services available to the Ethernet wire.
 * Permanent upstream internet connection is possible by adding a 20 second delay, and the "iiab-internet-on" command to /etc/rc.local:
 ```
 # Print the IP address
