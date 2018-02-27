@@ -12,7 +12,7 @@
   * RPi already live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes. ("touch /boot/ssh" and then rebooting accomplishes the same.)
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
-ssh pi@<ip address>.      (password is raspberry)
+ssh pi@<ip address>.      (password is raspberry, change it!)
 ```
 * Discovering your ip address can be easy or difficult depending on your situation. But there are a [number of approaches](https://www.raspberrypi.org/documentation/remote-access/ip-address.md). Often just typing the following into the terminal of a computer connected to the same network, will be sufficient.  (Macs have a bonjour client you can run).
 ```
@@ -32,7 +32,7 @@ The "failed=0" is the only number that really matters.
 root@box~# iiab-hotspot-on
 ```
 which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet-facing wifi client.
-* Normally you can now associate to the "Internet in a Box" SSID from your computer via
+* After associating to WiFi SSID "Internet in a Box", connect from your computer via
 ```
 root@box~# ssh pi@box.lan
 ```
