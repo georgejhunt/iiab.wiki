@@ -12,7 +12,7 @@
   * RPi already live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes. ("touch /boot/ssh" and then rebooting accomplishes the same.)
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
-ssh pi@<ip address>.      (password is raspberry, change it!)
+ssh pi@<ip address>      (password is raspberry, change it!)
 ```
 * Discovering your ip address can be easy or difficult depending on your situation. But there are a [number of approaches](https://www.raspberrypi.org/documentation/remote-access/ip-address.md). Often just typing the following into the terminal of a computer connected to the same network, will be sufficient.  (Macs have a bonjour client you can run).
 ```
@@ -29,18 +29,20 @@ PLAY RECAP ******************************************************************
 The "failed=0" is the only number that really matters.
 * After successful completion, you can type 
 ```
-root@box~# iiab-hotspot-on
+root@box:~# iiab-hotspot-on
 ```
 which will convert the wifi on your Pi to two separate parts; a hotspot Access Point, and an internet-facing wifi client.
-* After associating to WiFi SSID "Internet in a Box", connect from your computer via
+* Nearby wifi-enabled computers can associate to the Pi's WiFi SSID "Internet in a Box", and then login to the Pi using
 ```
-root@box~# ssh pi@box.lan
+ssh pi@box.lan      (password is raspberry, change it!)
 ```
 * In general, an internet connection is not available, or even wanted. If there is a wifi upstream internet connection available (assuming that the /etc/wpa_supplicant/wpa_supplicant.conf credentials are set properly), the following command will open a second internet connection:
 ```
-root@~# iiab-internet-on
+root@box:~# iiab-internet-on
 ``` 
-This internet connection will last until the next reboot. There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_vars.yml) named iiab_gateway_enabled. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden (until next boot) via the command:
+_This internet connection will last until the next boot._
+
+There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_vars.yml) named iiab_gateway_enabled. Its default is False, preventing student devices from reaching the Internet (a.k.a. pass-through or masquerading). This can be overridden (until next boot) via the command:
 ```
 root@~# iiab-internet-on --force       (or -f)
 ```
