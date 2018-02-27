@@ -9,7 +9,7 @@
   * RPi already live with keyboard and screen? Enter command `raspi-config` -> 2 Network Options -> N2 Wi-fi.
 * The ssh server in the image is disabled by default. Enable it using either of these 2 methods:
   * Create an empty file named "ssh" in the root of the first partition on the SD card, and ssh will be enabled on its next boot.
-  * RPi already live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes ("touch /boot/ssh" and then rebooting accomplishes the same).
+  * RPi already live with keyboard and screen? Enter command `raspi-config` -> 5 Interfacing Options -> P2 SSH -> Yes. ("touch /boot/ssh" and then rebooting accomplishes the same.)
 * Put the SD card into the Pi, wait for up to 4 minutes (the Pi Zero W is slower). Ssh into the Pi with
 ```
 ssh pi@<ip address>.      (password is raspberry)
