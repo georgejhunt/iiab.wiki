@@ -34,7 +34,7 @@ The "failed=0" is the only number that really matters.  _But don't worry if you 
 ```
    root@box:~# iiab-hotspot-on
 ```
-This prepares the Wi-Fi in your Pi for both behaviors: (1) a hotspot (Wi-Fi Access Point, will be turned on), and (2) an internet-facing Wi-Fi client (can be turned on simultaneously with the above, see below).
+This prepares the Wi-Fi in your Pi for both behaviors: (1) a hotspot (Wi-Fi Access Point, will be turned on), and (2) an internet-facing Wi-Fi client (can be turned on simultaneously with the above, see `iiab-internet-on` below).
 * Nearby Wi-Fi enabled computers can associate to the Pi's Wi-Fi SSID "Internet in a Box", and then login to the Pi over the air using:
 ```
    ssh pi@box.lan      (password is raspberry, change it!)
@@ -47,7 +47,7 @@ WARNING: There is a variable in [vars/local_vars.yml](http://wiki.iiab.io/local_
 ```
    root@box:~# iiab-internet-on --force       (or -f)
 ```
-* Plugging an Ethernet wire into the BOX accomplishes much the same as the "iiab-internet-on" command.
+* Plugging an Ethernet wire into the Pi accomplishes much the same as the "iiab-internet-on" command.
 * The "iiab-hotspot-off" command disables the Pi's Wi-Fi AP, and makes all the IIAB services available to the Ethernet wire.
 * Permanent upstream internet connection is possible by adding a 20 second delay, and the "iiab-internet-on" command to /etc/rc.local:
 ```
