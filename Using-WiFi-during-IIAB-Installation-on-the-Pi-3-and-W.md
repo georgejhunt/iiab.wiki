@@ -34,7 +34,7 @@ The "failed=0" is the only number that really matters.  _But don't worry if you 
 ```
    root@box:~# iiab-hotspot-on
 ```
-This prepares the Wi-Fi in your Pi for both behaviors: (1) a hotspot (Wi-Fi Access Point, will be turned on), and (2) an internet-facing Wi-Fi client (can be turned on simultaneously with the above, see `iiab-internet-on` below).
+This prepares the Wi-Fi in your Pi for both behaviors: (1) a hotspot (Wi-Fi Access Point) will be turned on, and (2) an internet-facing Wi-Fi client (can be turned on simultaneously with the above, see `iiab-internet-on` below).
 * Nearby Wi-Fi enabled computers can associate to the Pi's Wi-Fi SSID "Internet in a Box", and then login to the Pi over the air using:
 ```
    ssh pi@box.lan      (password is raspberry, change it!)
