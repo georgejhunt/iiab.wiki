@@ -1,3 +1,18 @@
 #### What Tools, Formats To Use
 * Explore OSM as a Data Source (National Geographics looks encumbered)
 * Mapbox created MBTiles sqlite format, but then acted proprietary about it -- see https://github.com/osm2vectortiles/osm2vectortiles#osm2vectortiles and an issue thread at https://github.com/osm2vectortiles/osm2vectortiles/issues/387 -- which makes https://github.com/openmaptiles/openmaptiles look more attractive.
+
+#### Sources:
+* Subsets of OSM data in .pbf openstreetmap format updated weekly -- http://download.geofabrik.de/index.html
+* Regional subsets of OSM data in MVT .mbtiles format -- https://openmaptiles.com/downloads/planet/
+* Format for mbtiles -- open spec https://github.com/mapbox/mbtiles-spec
+* Ocean depth vectors available at http://www.naturalearthdata.com/downloads/
+#### Transforms:
+* Docker and tutorials for generating mbtiles from .pbf subsets -- https://github.com/openmaptiles/openmaptiles
+* Edit styles with maputnik https://github.com/maputnik/editor/
+
+#### Servers:
+* A php apache server serves mbtiles (multiple) to client -- https://github.com/klokantech/tileserver-php
+
+#### Clients:
+* Open source javascript client -- https://openlayers.org/ (tutorial useful)
