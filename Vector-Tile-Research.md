@@ -10,6 +10,7 @@
 #### Transforms:
 * Docker and tutorials for generating mbtiles from .pbf subsets -- https://github.com/openmaptiles/openmaptiles
 * Edit styles with maputnik https://github.com/maputnik/editor/
+* Merge shape files with low level tool ogr2ogr -- https://www.northrivergeographic.com/ogr2ogr-merge-shapefiles
 
 #### Servers:
 * A php apache server serves mbtiles (multiple) to client -- https://github.com/klokantech/tileserver-php
