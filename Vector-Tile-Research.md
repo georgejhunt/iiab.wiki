@@ -17,3 +17,4 @@
 
 #### Clients:
 * Open source javascript client -- https://openlayers.org/ (tutorial useful at https://openlayers.org/workshop/en/)
+* Quandary about typeahead. The current bootstrap works with twitter/typeahead, which in turn requires bloodhound, which adds more complexity than I think is necessary.  But if I use an older typeahead, that worked with bootstrapo versin 2, the maintenance and documentation will become an issue. See https://github.com/twitter/typeahead.js/blob/master/README.md
