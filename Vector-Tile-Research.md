@@ -16,4 +16,4 @@
 * A php apache server serves mbtiles (multiple) to client -- https://github.com/klokantech/tileserver-php
 
 #### Clients:
-* Open source javascript client -- https://openlayers.org/ (tutorial useful)
+* Open source javascript client -- https://openlayers.org/ (tutorial useful at https://openlayers.org/workshop/en/)
