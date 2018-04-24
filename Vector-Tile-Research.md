@@ -33,4 +33,4 @@
 1. Caused the lower zoom level to be backgrounded by naturalearth raster, with overlay from the OSM maptiles.
 1. Explored the geosearch used by Rachel, but found its implementation to be closely integrated with leaflet. (Leaflet is an older map client, which many of my sources suggested could not handle vectors easily, except via a  plug in which came late in the product lifecycle).
 1. Chose to use the same geosearch search source as used by Rachel, but to use the larger subset of most cities with a population greater than 1000--7MB (rachel searches cities greater than 5000 population - 2MB)-- source: http://download.geonames.org/export/dump/
-1. Discovered that the twitter.typeahead lists a requirement of bloodhound, but works for what I need without it.
+1. Discovered that the twitter.typeahead lists a requirement of bloodhound, but works for what I need without it. Docs are at http://plugins.upbootstrap.com/bootstrap-ajax-typeahead/
