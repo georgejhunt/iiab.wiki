@@ -43,6 +43,7 @@
 3. Takes advantage of almost universal SD card slot on most laptops.
 4. With the addition of SD to USB adapter, can accommodate device to device copying.
 5. Lets the TLC, with the new image stored on her laptop, become an agent in supplying updates to neighboring schools.
+6. Running on a laptop, the copy has a better chance of running to completion, if it has the energy stored in the laptop battery to take over when the power fails).
 
  
 
