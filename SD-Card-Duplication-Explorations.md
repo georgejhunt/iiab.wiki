@@ -13,17 +13,36 @@
 12. This dupping script/function should be part of the IIAB base.
 ## Respones to Initial Proposal
 1. Adam says dupping == dubbing -- same thing
-1. A takes issue with #2, claiming that etcher.io GUI is similar to adding content -- though constitutes a separate/larger challenge with interactive-not-batch workflow/GUI questions.
-1. A thinks most hard disks on TLC's laptops will have 128GB free space -- laptops newer than 2005 
-1. A suggests vnc from windows machine to a GUI on the rpi.
-1. A thinks that English is suficient for current customers
-1. A seems to really be pushing Etcher. I wonder what benefits he sees that I do not. Much of their code is written in javascript, and introduces a lot of complexity. In linux, some error checking, and a simple "dd" is all that we really need. And Etcher needs to be specially crafted for each base operating system, rather than a one size fits all (that tiny core provides)
-1. Tim thinks older (2005) machines may be 32bit -- suggests that our solution should be 32big --requires less memory also.
+1. Adam takes issue with #2, claiming that etcher.io GUI is similar to adding content -- though constitutes a separate/larger challenge with interactive-not-batch workflow/GUI questions.
+1. Adam thinks most hard disks on TLC's laptops will have 128GB free space -- laptops newer than 2005 
+1. Adam suggests vnc from windows machine to a GUI on the rpi.
+1. Adam thinks that English is suficient for current customers
+1. Adam seems to really be pushing Etcher. I wonder what benefits he sees that I do not. Much of their code is written in javascript, and introduces a lot of complexity. In linux, some error checking, and a simple "dd" is all that we really need. And Etcher needs to be specially crafted for each base operating system, rather than a one size fits all (that tiny core provides)
+1. Tim thinks older (2005) machines may be 32bit -- suggests that our solution should be 32bit --requires less memory also.
 1. Tim asks whether script runs on rpi or windows. I was hoping that tiny core solution would run at either.
 1. Tim thinks the SD copy function belongs in iiab-factory
 1. Tim responds http://www.imgburn.com/ could also be a model -- my quick browse suggests that it is mostly aboout CD's and DVD's -- not much about SD's and MMC's.
 1. Tim wants device to device rather than device->image->new device.  I agree
 1. Tim wants rpi to be a client drive. I think nfs does that, but when I google, what surfaces is Samba, which my experience says can become complicated in a hurry. see https://blogs.msdn.microsoft.com/saponsqlserver/2011/02/03/installation-configuration-of-windows-nfs-client-to-enable-windows-to-mount-a-unix-file-system/
+## Initial experiment -- Device to Device on RPI -- rejected
+#### Advantages
+1. OS and software already installed
+2. User experience already in place, either with keyboard/monitor, or headless via ssh. Nothing new.
+3. GUI simulation (similar to raspi-config) available for both #1 and #2 above
+3. Requires fast USB stick for booting the OS (so that source is data -- not running OS).
+#### Disadvantages
+1. Requires SD card adapter
+2. Requires correct USB stick for running OS -- not all sticks work.
+3. Source SD card must be inserted into the motherboard after boot has begun, to force booting from the USB stick -- cumbersome.
+4. Technology Learning Coordinator (TLC) is likely to need some time (2-7 hours) to perform the copy, and is likely to need to take the rpi home. (potential to forget at least one of the pieces (Power supply, rpi, USB stick, source SD, destination SD, SD adapter).
+5. Then TLC needs to get all the pieces back the next day, and properly assembled, and tested.
+## Second experiment -- Tiny Core Linux on TLC's laptop
+#### Advantages
+1. Can run on both MBR and UEFI loaders, 32Bit and 64Bit machines (one size fits all)
+2. Simple requirements -- Download an image, and burn it to a USB stick -- already done with rpi images.
+3. Takes advantage of almost universal SD card slot on most laptops.
+4. With the addition of SD to USB adapter, can accommodate device to device copying.
+5. Lets the TLC, with the new image stored on her laptop, become an agent in supplying updates to neighboring schools.
 
  
 
