@@ -45,5 +45,18 @@
 5. Lets the TLC, with the new image stored on her laptop, become an agent in supplying updates to neighboring schools.
 6. Running on a laptop, the copy has a better chance of running to completion, if it has the energy stored in the laptop battery to take over when the power fails).
 
- 
-
+ #### Progress is slow -- 6/19/18
+1. A runaway untested script wiped out the Windows 10 on my test laptop.
+2. I've learned how to create mbr/uefi dual boot sticks.
+3. Need to automate the creation of sticks, because getting the right packages by hand is too error prone.
+4. Initial copy rate of dd'ing onto hard disk was disappointing -- only 6.6MB/sec.
+5. But rate in #4 was copying 512 byte sectors. Increasing the buffer space to 4096  yields a 20MB/sec rate (this may be close to the SD's max read speed -- class 10)
+6. Functions at the main menu:
+    1. Copy SD card to hard disk, or another SD card
+    2. Shrink hard disk image
+    3. Copy a hard disk image to SD card
+    4. Delete hard disk image
+    5. Exit to terminal
+7. Hard disk image name includes user name, and a label field (also includes the git hash, date of copy)
+8. Out of memory symptoms, not yet diagnosed
+9. Main menu functions #2, #4, #4 not yet implemented.
