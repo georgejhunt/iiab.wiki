@@ -9,7 +9,7 @@
   * [Architecture](./IIAB-Architecture)
   * Contributors
     * [Guide](./IIAB-Contributors-Guide)
-* Raspberry
+* Raspberry Pi Installer
   * [Images](./Raspberry-Pi-IIAB-Images)
   * [Features](./Raspberry-Pi-Image-Features)
   * [Installation](./Rpi-Imager-Installation)
