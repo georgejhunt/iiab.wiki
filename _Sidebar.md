@@ -15,9 +15,9 @@
   * [Installation](./Rpi-Imager-Installation)
 * Release Notes
   * [7.1 - DRAFT](./IIAB-7.1-Release-Notes)
-  * [7.0 - September 30, 2019](./IIAB-7.0-Release-Notes)
+  * [7.0 - Sept 30, 2019](./IIAB-7.0-Release-Notes)
   * [6.7 - February 21, 2019](./IIAB-6.7-Release-Notes)
-  * [6.6 - September 12, 2018](./IIAB-6.6-Release-Notes)
+  * [6.6 - Sept 12, 2018](./IIAB-6.6-Release-Notes)
   * [6.5 - May 24, 2018](./IIAB-6.5-Release-Notes)
   * [6.4 - October 5, 2017](./IIAB-6.4-Release-Notes)
   * [6.3 - July 13, 2017](./IIAB-6.3-Release-Notes)
