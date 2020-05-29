@@ -11,4 +11,4 @@
 * Plan going forward: Break code into chunks that build up and accumulate in a defined order.
     1. Stage1: All the resources, (except for html/javascript) into IIAB repo (may need js/html for Map test page).
     2. Stage2: Strip out all the right-click map add/delete points with text/images, from main.js.
-    3. Stage3: Create an interface to select additional satellite imagery for download.
+    3. Stage3: Create an interface to select regions and additional satellite imagery for download.
