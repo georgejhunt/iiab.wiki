@@ -9,6 +9,6 @@
     2. And in IIAB-admin-console in branch 3map-reorg
     3. And in maps in branches: test, vconsole (vector console -- which later became satellite region chooser).
 * Plan going forward: Break code into chunks that build up and accumulate in a defined order.
-    1. Stage1: All the resources, (except for html/javascript) into IIAB repo.
+    1. Stage1: All the resources, (except for html/javascript) into IIAB repo (may need js/html for Map test page).
     2. Stage2: Strip out all the right-click map add/delete points with text/images, from main.js.
     3. Stage3: Create an interface to select additional satellite imagery for download.
