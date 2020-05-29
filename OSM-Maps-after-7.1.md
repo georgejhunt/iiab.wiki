@@ -3,7 +3,7 @@
 * The number of files changed is huge and getting all the changes tested is a challenge.
 * The development efforts over the last six months were initially placed in branches #map-reorg (the end point of which was 3map-reorg).
 * But too many different changes, sometimes unrelated, were accumulating in the same branch.
-* One side effect is that the changes in one branch become hidden to another branch, and code written 3 months ago gets is remembered but not sufficiently to easily find again.
+* One side effect is that the changes in one branch become hidden to another branch, and code written 3 months ago  is remembered but not sufficiently to easily find again.
 * Current status 6/1/2020:
     1. Reorganization is in IIAB in branches: 3map-reorg, satellite
     2. And in IIAB-admin-console in branch 3map-reorg
