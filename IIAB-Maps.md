@@ -1,4 +1,5 @@
 # Internet-in-a-Box (IIAB) Maps
+See [Planning for 7.2](https://github.com/georgejhunt/iiab/wiki/OSM-Maps-after-7.1)
 
 [Internet-in-a-Box](http://Internet-in-a-Box.org) (IIAB) provides offline Map Packs that are like Google Maps but better, for schools especially, as they work offline and avoid all the advertising.
 
