@@ -12,3 +12,5 @@
     1. Stage1: All the resources, (except for html/javascript) into IIAB repo (may need js/html for Map test page).
     2. Stage2: Strip out all the right-click map add/delete points with text/images, from main.js.
     3. Stage3: Create an interface to select regions and additional satellite imagery for download.
+    4. Stage4: Develop a smaller right-click popup for adding points, pictures, text.
+    5. Stage5: Add whatever wiki-data stuff.
