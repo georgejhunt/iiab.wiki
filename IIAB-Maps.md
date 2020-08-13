@@ -1,11 +1,10 @@
 # Internet-in-a-Box (IIAB) Maps
-See [Planning for 7.2](https://github.com/georgejhunt/iiab/wiki/OSM-Maps-after-7.1)
 
 [Internet-in-a-Box](http://Internet-in-a-Box.org) (IIAB) provides offline Map Packs that are like Google Maps but better, for schools especially, as they work offline and avoid all the advertising.
 
 These Map Packs are compressed and use vector (not bitmap) techniques so you can easily download and install an entire continent/region, or the entire world, also including satellite photos:
 
-- Zoomable maps (15 levels of vector zoom from 0-14, scales beautifully to level 18) offering detailed resolution to about 1 m within the bounding box focus area.  This [OpenStreetMap](https://www.openstreetmap.org/) content is updated quasi-annually, thanks to [OpenMapTiles.org](https://OpenMapTiles.org)
+- Zoomable maps (15 levels of vector zoom from 0-14, scales beautifully to level 18) offering detailed resolution to about 1 m within the bounding box focus area.  This [OpenStreetMap](https://www.openstreetmap.org/) content is updated quasi-annually.
 - Every IIAB Map Pack also includes worldwide map data outside its bounding box focus area (11 levels of vector zoom, from 0-10).
 - Every IIAB Map Pack also includes satellite photos (10 levels of zoom, from 0-9) from [Sentinel](https://s2maps.eu/), offering detailed resolution to about 1 km.
 - Search for cities/towns/settlements that have more than 1000 people (127,654 are included).
@@ -14,33 +13,35 @@ These Map Packs are compressed and use vector (not bitmap) techniques so you can
   - ~7 Major Continents
   - The Middle East
   - Central America & the Caribbean
-  - The Entire World &mdash; which now fits within ~53 GB ([Live Demo!](http://iiab.me/maps))
+  - The Entire World &mdash; which now fits within ~81 GB ([Live Demo!](http://iiab.me/maps))
 
-This represents the state-of-the-art as of July 2019, for [IIAB 7.0](https://github.com/iiab/iiab/wiki/IIAB-7.0-Release-Notes).  For nuts & bolts details as to how this came together, please see the [Credits](#credits), [Software (Source Code)](#software-source-code) and [Links & Advanced Topics](#links--advanced-topics) sections below.
+This represents the state-of-the-art as of July 2020, for [IIAB 7.0](https://github.com/iiab/iiab/wiki/IIAB-7.0-Release-Notes).  For nuts & bolts details as to how this came together, please see the [Credits](#credits), [Software (Source Code)](#software-source-code) and [Links & Advanced Topics](#links--advanced-topics) sections below.
 
 ## How do I install an IIAB Map Pack for my region?
 
-1. If you have not yet, install [Internet-in-a-Box](http://internet-in-a-box.org) (IIAB) 7.0 (or higher) from http://download.iiab.io
+1. If you have not yet done so, install [Internet-in-a-Box](http://internet-in-a-box.org) (IIAB) 7.1 (or higher) from http://download.iiab.io
 
-2. Use IIAB's Admin Console (http://box.lan/admin, default passwords at http://FAQ.IIAB.IO) to click `Install Content` (on top) > `Get Map Region` (on the left).
+2. When the one-line installer runs to completion, a page will declare success, and the instructions will be to "hit return to reboot".
 
-3. Pick a checkbox on the left to download, unpack and install the Map Region (Map Pack) you want.  As you hover (mouse over) the choices on the left, colorful bounding boxes light up on the world map on the right &mdash; to help you choose the Map Pack most suitable for your region:
+3. This will install a 3GB preview of the "World to Zoom Level 10" that can be viewed by associating to the wifi, and browsing to http://box.lan/maps.
 
-   - As of July 2019 you can choose among each of the ~7 major continents, Central America (3.77 GB), the Middle East (7.66 GB) or the World (53.17 GB).
+4. To install additional Map Regions you need to get a terminal session on the server in one of two different ways:
+    1. Get a remote wifi ssh session on the server using "ssh iiab-admin@box.lan" and the default [password](http://wiki.laptop.org/go/IIAB/FAQ#What_are_the_default_passwords.3F).
+    2. On your IIAB server, use a keyboard, mouse, and monitor, and browse to http://localhost/osm-vector-maps/installer. (This assumes that you have a "Desktop" version of the server, and a browser installed).
 
-4. After making your choice, kick off your Map Pack download/installation using the `Install Selected Region` button:
+4. Additional detailed regional details can be added to the preview by browsing http://box.lan/osm-vector-maps/installer.    - You can choose among each of the ~7 major continents, Central America (5.7 GB), the Middle East (10.4 GB) or the World (80.5 GB).
+
+4. After making your choice, double click on the window that starts with "sudo iiab-install-map-region", copy the selected line (ctr-C), and paste it into the terminal mentioned in #4 above.
 
    - Please be patient as this can sometimes take a few hours, depending on your Internet connection etc!  You can monitor the progress by clicking `Utilities` (on top) > `Display Job Status` (on the left).
 
    - Here's a working example of IIAB maps in action, so you know how they'll appear after your chosen Map Pack unpacks and installs itself, including fully-zoomable details of all continents in this example: http://iiab.me/maps
 
-5. Once your Map Pack is installed, try it out at http://box/maps &mdash; and also look over your new IIAB home page (typically http://box, http://box.lan, http://172.18.96.1, or http://box.local) where a new Content Pack should appear, briefly describing the Map Pack you installed &mdash; for students and teachers to click on!
-
 ## How do I upgrade an IIAB Map Pack?
 
 In the weeks/months after installing your IIAB Map Pack, you might notice that a new Map Pack is published, e.g. if you monitor this "map catalog" link showing the latest available:
 
-- http://download.iiab.io/content/OSM/vector-tiles/maplist/assets/regions.json
+- http://download.iiab.io/content/OSM/vector-tiles/map-catalog.json
 
 In the future, IIAB Maps will use the "perma_ref" names (seen in regions.json above) to allow you to upgrade Map Packs more automagically, while noting that the internal format for Map Packs may change!  If you too are a map hacker interested in contributing, please [contact us](http://wiki.laptop.org/go/IIAB/FAQ#What_are_the_best_places_for_community_support.3F), and we can explain some of the underlying mechanics like:
 
