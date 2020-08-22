@@ -31,7 +31,7 @@ This represents the state-of-the-art as of July 2020, for [IIAB 7.0](https://git
     1. Get a remote wifi ssh session on the server using "ssh iiab-admin@box.lan" and the default password [See the FAQ](http://wiki.laptop.org/go/IIAB/FAQ#What_are_the_default_passwords.3F).
     2. On your IIAB server, use a keyboard, mouse, and monitor, and browse to http://localhost/osm-vector-maps/installer. (This assumes that you have a "Desktop" version of the server, and a browser installed).
 .
-4. The regional detail tiles can be added by copying the command line displayed in #4 above.    - You can choose among each of the ~7 major continents, Central America (5.7 GB), the Middle East (10.4 GB) or the World (80.5 GB).
+4. The regional detail tiles can be added by copying the command line displayed in #5 above.    - You can choose among each of the ~7 major continents, Central America (5.7 GB), the Middle East (10.4 GB) or the World (80.5 GB).
 
 4. After making your choice, double click on the window that starts with "sudo iiab-install-map-region", copy the selected line (ctr-C), and paste it into the terminal mentioned in #4 above.
 
