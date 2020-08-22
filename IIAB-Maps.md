@@ -19,17 +19,19 @@ This represents the state-of-the-art as of July 2020, for [IIAB 7.0](https://git
 
 ## How do I install an IIAB Map Pack for my region?
 
-1. If you have not yet done so, install [Internet-in-a-Box](http://internet-in-a-box.org) (IIAB) 7.1 (or higher) from http://download.iiab.io
+1. If you have not yet done so, install [Internet-in-a-Box](http://internet-in-a-box.org) (IIAB) 7.2 (or higher) from http://download.iiab.io
 
 2. When the one-line installer runs to completion, a page will declare success, and the instructions will be to "hit return to reboot".
 
-3. This will install a 3GB preview of the "World to Zoom Level 10" that can be viewed by associating to the wifi, and browsing to http://box.lan/maps.
+3. The default one line versions of local_vars.yml for small, medium, or large install just the programs but not the data tiles. The data-tiles can be downloaded by associating to the wifi, and browsing to http://box.lan/maps.
 
-4. To install additional Map Regions you need to get a terminal session on the server in one of two different ways:
-    1. Get a remote wifi ssh session on the server using "ssh iiab-admin@box.lan" and the default [password](http://wiki.laptop.org/go/IIAB/FAQ#What_are_the_default_passwords.3F).
+3. The map program will give you a message that the map-data is not yet downloaded, and you will be automatically transferred to the *Installer Page*.
+
+4. To install additional Map Regions you need to get a terminal session on the server. Do one of the following:
+    1. Get a remote wifi ssh session on the server using "ssh iiab-admin@box.lan" and the default password [See the FAQ](http://wiki.laptop.org/go/IIAB/FAQ#What_are_the_default_passwords.3F).
     2. On your IIAB server, use a keyboard, mouse, and monitor, and browse to http://localhost/osm-vector-maps/installer. (This assumes that you have a "Desktop" version of the server, and a browser installed).
-
-4. Additional detailed regional details can be added to the preview by browsing http://box.lan/osm-vector-maps/installer.    - You can choose among each of the ~7 major continents, Central America (5.7 GB), the Middle East (10.4 GB) or the World (80.5 GB).
+.
+4. The regional detail tiles can be added by copying the command line displayed in #4 above.    - You can choose among each of the ~7 major continents, Central America (5.7 GB), the Middle East (10.4 GB) or the World (80.5 GB).
 
 4. After making your choice, double click on the window that starts with "sudo iiab-install-map-region", copy the selected line (ctr-C), and paste it into the terminal mentioned in #4 above.
 
