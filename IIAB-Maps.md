@@ -17,15 +17,21 @@ These Map Packs are compressed and use vector (not bitmap) techniques so you can
 
 This represents the state-of-the-art as of July 2020, for [IIAB 7.0](https://github.com/iiab/iiab/wiki/IIAB-7.0-Release-Notes).  For nuts & bolts details as to how this came together, please see the [Credits](#credits), [Software (Source Code)](#software-source-code) and [Links & Advanced Topics](#links--advanced-topics) sections below.
 
-## How do I install an IIAB Map Pack for my region?
+## How do I install an IIAB Map Pack for my region -- version IIAB 7.1 and Earlier?
+1. For IIAB 7.1, and earlier, regions are downloaded as a single zip file, including programs and data.
 
+2. Use IIAB's Admin Console (http://box.lan/admin, default passwords at http://FAQ.IIAB.IO) to click `Install Content` (on top) > `Get Map Region` (on the left).
+
+3. Pick a checkbox on the left to download, unpack and install the Map Region (Map Pack) you want.  As you hover (mouse over) the choices on the left, colorful bounding boxes light up on the world map on the right &mdash; to help you choose the Map Pack most suitable for your region
+
+## For 7.2 and later Maps, How do I Select and Install Tiles for my region?
 1. If you have not yet done so, install [Internet-in-a-Box](http://internet-in-a-box.org) (IIAB) 7.2 (or higher) from http://download.iiab.io
 
 2. When the one-line installer runs to completion, a page will declare success, and the instructions will be to "hit return to reboot".
 
-3. The default one line versions of local_vars.yml for small, medium, or large install just the programs but not the data tiles. The data-tiles can be downloaded by associating to the wifi, and browsing to http://box.lan/maps.
+3. The default one line versions of local_vars.yml for small, medium, or large install installs a **Maps Preview** version which installs quickly but only zooms about seven times. 
 
-3. The map program will give you a message that the map-data is not yet downloaded, and you will be automatically transferred to the *Installer Page*.
+3. The data-tiles can be downloaded by associating to the wifi, and taking the **Maps Installer** option on the home page menu.
 
 4. To install additional Map Regions you need to get a terminal session on the server. Do one of the following:
     1. Get a remote wifi ssh session on the server using "ssh iiab-admin@box.lan" and the default password [See the FAQ](http://wiki.laptop.org/go/IIAB/FAQ#What_are_the_default_passwords.3F).
